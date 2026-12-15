@@ -15,6 +15,11 @@ class Str extends AbstractPrimitive
     const LEFT  = 1;
     const RIGHT = 2;
     const BOTH  = 4;
+
+    /**
+     * Characters stripped by default, pinned so that PHP 8.6 (which adds "\f") behaves like earlier versions
+     */
+    const DEFAULT_TRIM_CHARACTERS = " \n\r\t\v\x00";
     
     const FROM_END = 8;
     
@@ -284,7 +289,7 @@ class Str extends AbstractPrimitive
     {
         switch (true) {
             case is_null($charlist) && ($ends == self::BOTH || is_null($ends)):
-                $this->setInternalValue(trim($this->getInternalValue()));
+                $this->setInternalValue(trim($this->getInternalValue(), self::DEFAULT_TRIM_CHARACTERS));
                 break;
             
             case is_null($ends) || $ends == self::BOTH:
@@ -300,10 +305,16 @@ class Str extends AbstractPrimitive
                     case $ends == self::RIGHT:
                         $callback = 'rtrim';
                         break;
+
+                    default:
+                        $callback = 'trim';
+                        break;
                 }
                 
                 if (is_null($charlist)) {
-                    $this->setInternalValue(call_user_func($callback, $this->getInternalValue()));
+                    $this->setInternalValue(
+                        call_user_func($callback, $this->getInternalValue(), self::DEFAULT_TRIM_CHARACTERS)
+                    );
                 } else {
                     $this->setInternalValue(call_user_func($callback, $this->getInternalValue(), $charlist));
                 }

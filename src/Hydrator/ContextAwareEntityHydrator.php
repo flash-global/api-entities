@@ -6,6 +6,7 @@ use Fei\Entities\ContextAwareEntityInterface;
 use ObjectivePHP\Gateway\Entity\EntityInterface;
 use ObjectivePHP\Gateway\Hydrator\DenormalizedDataExtractorInterface;
 use Laminas\Hydrator\ClassMethodsHydrator;
+use Laminas\Hydrator\HydratorInterface;
 
 /**
  * Created by PhpStorm.
@@ -13,18 +14,19 @@ use Laminas\Hydrator\ClassMethodsHydrator;
  * Date: 09/08/2017
  * Time: 10:02
  */
-class ContextAwareEntityHydrator extends ClassMethodsHydrator implements DenormalizedDataExtractorInterface
+class ContextAwareEntityHydrator implements HydratorInterface, DenormalizedDataExtractorInterface
 {
+    private ClassMethodsHydrator $hydrator;
+
     public function __construct(bool $underscoreSeparatedKeys = true)
     {
-        parent::__construct($underscoreSeparatedKeys);
-        
-        $this->removeFilter('is');
+        $this->hydrator = new ClassMethodsHydrator($underscoreSeparatedKeys);
+        $this->hydrator->removeFilter('is');
     }
 
     public function extract(object $object): array
     {
-        $data = parent::extract($object);
+        $data = $this->hydrator->extract($object);
         foreach ($data as $key => $value) {
             if ($value instanceof \DateTime) {
                 $data[$key] = $value->format(\DateTime::ISO8601);
@@ -35,7 +37,7 @@ class ContextAwareEntityHydrator extends ClassMethodsHydrator implements Denorma
     }
 
 
-    public function hydrate(array $data, object $object)
+    public function hydrate(array $data, object $object): object
     {
         if (!$object instanceof ContextAwareEntityInterface) {
             return $object;
@@ -52,7 +54,7 @@ class ContextAwareEntityHydrator extends ClassMethodsHydrator implements Denorma
         }
         unset($data);
         
-        return parent::hydrate($processedData, $object);
+        return $this->hydrator->hydrate($processedData, $object);
     }
     
     public function extractDenormalized($entity)

@@ -1,10 +1,15 @@
 language: php
 
 php:
-  - 8.5
+  - 8.3
+  - 8.6
 
 import:
   - source: flash-global/travis-public:common.yml@master
     mode: deep_merge_append
   - source: flash-global/travis-public:php/common.yml@master
     mode: deep_merge_append
+
+script:
+  - vendor/bin/phpstan analyse --no-progress
+  - vendor/bin/phpcs -p --standard=PHPCompatibility --runtime-set testVersion 8.3-8.6 --extensions=php src tests objective-php-polyfill.php

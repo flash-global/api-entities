@@ -46,6 +46,7 @@ abstract class AbstractPrimitive implements PrimitiveInterface
      */
     public function validateInternalValue($value)
     {
+        return true;
     }
 
     /**

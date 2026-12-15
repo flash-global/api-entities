@@ -11,14 +11,16 @@
     }
   ],
   "require": {
-    "php": "^8.5",
-    "laminas/laminas-hydrator": "^4.16"
+    "php": "^8.3",
+    "laminas/laminas-hydrator": "^5.1"
   },
   "require-dev": {
-    "league/fractal": "^0.20.1",
-    "squizlabs/php_codesniffer": "^3.13",
-    "codeception/codeception": "^5.1",
-    "codeception/module-asserts": "^3.0"
+    "codeception/codeception": "^5.4",
+    "codeception/module-asserts": "^3.3",
+    "league/fractal": "^0.21",
+    "phpcompatibility/php-compatibility": "^10.0@alpha",
+    "phpstan/phpstan": "^2.4",
+    "squizlabs/php_codesniffer": "^4.0"
   },
   "autoload": {
     "files": [
@@ -26,6 +28,11 @@
     ],
     "psr-4": {
       "Fei\\Entities\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
     }
   }
 }

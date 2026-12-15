@@ -16,6 +16,8 @@ use Traversable;
  * Class Collection
  *
  * @package ObjectivePHP\Primitives
+ *
+ * @phpstan-consistent-constructor
  */
 class Collection extends AbstractPrimitive implements \ArrayAccess, \Iterator, \Countable
 {
