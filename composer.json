@@ -37,6 +37,6 @@
   },
   "scripts": {
     "phpstan": "phpstan analyse --no-progress",
-    "phpcompat": "phpcs -p --standard=PHPCompatibility --runtime-set testVersion 8.3-8.6 --extensions=php src tests objective-php-polyfill.php"
+    "phpcompat": "phpcs -s --standard=phpcompat.xml"
   }
 }
