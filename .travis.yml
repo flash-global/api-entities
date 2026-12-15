@@ -4,12 +4,19 @@ php:
   - 8.3
   - 8.5
 
+# Travis has no PHP 8.6 build yet: this job starts on 8.5 and the shared
+# config installs the version given by php_install_version.
+jobs:
+  include:
+    - name: PHP 8.6
+      php: 8.5
+      dist: noble
+      env: php_install_version=8.6
+
 import:
   - source: flash-global/travis-public:common.yml@feat/php-8.6
     mode: deep_merge_append
   - source: flash-global/travis-public:php/common.yml@feat/php-8.6
     mode: deep_merge_append
   - source: flash-global/travis-public:php/quality.yml@feat/php-8.6
-    mode: deep_merge_append
-  - source: flash-global/travis-public:php/php-8.6.yml@feat/php-8.6
     mode: deep_merge_append
