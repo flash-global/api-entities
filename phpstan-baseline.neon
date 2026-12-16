@@ -13,6 +13,12 @@ parameters:
 			path: src/ObjectivePHP/Primitives/AbstractPrimitive.php
 
 		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: src/ObjectivePHP/Primitives/Collection/Collection.php
+
+		-
 			message: '#^Variable \$parts might not be defined\.$#'
 			identifier: variable.undefined
 			count: 1

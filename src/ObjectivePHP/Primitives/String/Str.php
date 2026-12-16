@@ -16,9 +16,6 @@ class Str extends AbstractPrimitive
     const RIGHT = 2;
     const BOTH  = 4;
 
-    /**
-     * Characters stripped by default, pinned: PHP 8.6 adds "\f" to the default list of trim()
-     */
     const DEFAULT_TRIM_CHARACTERS = " \n\r\t\v\x00";
     
     const FROM_END = 8;
