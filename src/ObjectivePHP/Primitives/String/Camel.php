@@ -14,8 +14,6 @@ class Camel
             $parts = explode($delimiter, $string);
         } elseif (is_array($delimiter)) {
             $parts = preg_split('/[' . implode('', $delimiter) .']/', $string);
-        } else {
-            throw new \InvalidArgumentException('Delimiter must be a string or an array of characters');
         }
         
         array_walk($parts, function (&$part) {

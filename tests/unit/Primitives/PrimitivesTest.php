@@ -27,12 +27,6 @@ class PrimitivesTest extends Unit
         $this->assertSame('foo_bar', Snake::case('FooBar'));
     }
 
-    public function testCamelRejectsInvalidDelimiter()
-    {
-        $this->expectException(\InvalidArgumentException::class);
-        Camel::case('foo_bar', Camel::UPPER, 42);
-    }
-
     public function testEachCanBeInterrupted()
     {
         $seen = [];

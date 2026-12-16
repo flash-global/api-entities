@@ -58,7 +58,8 @@ class Entity extends \ArrayObject implements EntityInterface
      *
      * @return mixed
      */
-    public function offsetGet(mixed $index): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($index)
     {
         $getter = 'get' . Camel::case($index);
         if (method_exists($this, $getter)) {
@@ -74,7 +75,8 @@ class Entity extends \ArrayObject implements EntityInterface
      *
      * @return mixed
      */
-    public function offsetSet(mixed $index, mixed $value): void
+    #[\ReturnTypeWillChange]
+    public function offsetSet($index, $value)
     {
         $setter = 'set' . Camel::case($index);
         if (method_exists($this, $setter)) {
@@ -89,11 +91,12 @@ class Entity extends \ArrayObject implements EntityInterface
      *
      * @return mixed
      */
-    public function offsetUnset(mixed $index): void
+    #[\ReturnTypeWillChange]
+    public function offsetUnset($index)
     {
         $setter = 'set' . Camel::case($index);
         if (method_exists($this, $setter)) {
-            $this->$setter(null);
+            return $this->$setter(null);
         } else {
             parent::offsetUnset($index);
         }
@@ -104,7 +107,8 @@ class Entity extends \ArrayObject implements EntityInterface
      *
      * @return bool
      */
-    public function offsetExists(mixed $index): bool
+    #[\ReturnTypeWillChange]
+    public function offsetExists($index)
     {
         if (method_exists($this, 'get' . Camel::case($index))) {
             return true;

@@ -305,10 +305,6 @@ class Str extends AbstractPrimitive
                     case $ends == self::RIGHT:
                         $callback = 'rtrim';
                         break;
-
-                    default:
-                        $callback = 'trim';
-                        break;
                 }
                 
                 if (is_null($charlist)) {

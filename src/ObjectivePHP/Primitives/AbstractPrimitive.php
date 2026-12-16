@@ -46,7 +46,6 @@ abstract class AbstractPrimitive implements PrimitiveInterface
      */
     public function validateInternalValue($value)
     {
-        return true;
     }
 
     /**
@@ -64,7 +63,8 @@ abstract class AbstractPrimitive implements PrimitiveInterface
      *
      * @return array
      */
-    public function jsonSerialize(): mixed
+    #[\ReturnTypeWillChange]
+    public function jsonSerialize()
     {
         return $this->value;
     }
