@@ -15,14 +15,14 @@ use Laminas\Hydrator\ClassMethodsHydrator;
  */
 class ContextAwareEntityHydrator extends ClassMethodsHydrator implements DenormalizedDataExtractorInterface
 {
-    public function __construct(bool $underscoreSeparatedKeys = true)
+    public function __construct($underscoreSeparatedKeys = true)
     {
         parent::__construct($underscoreSeparatedKeys);
         
         $this->removeFilter('is');
     }
 
-    public function extract(object $object): array
+    public function extract($object): array
     {
         $data = parent::extract($object);
         foreach ($data as $key => $value) {
@@ -35,7 +35,7 @@ class ContextAwareEntityHydrator extends ClassMethodsHydrator implements Denorma
     }
 
 
-    public function hydrate(array $data, object $object)
+    public function hydrate(array $data, $object)
     {
         if (!$object instanceof ContextAwareEntityInterface) {
             return $object;
