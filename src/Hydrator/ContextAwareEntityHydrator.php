@@ -5,7 +5,7 @@ namespace Fei\Entities\Hydrator;
 use Fei\Entities\ContextAwareEntityInterface;
 use ObjectivePHP\Gateway\Entity\EntityInterface;
 use ObjectivePHP\Gateway\Hydrator\DenormalizedDataExtractorInterface;
-use Zend\Hydrator\ClassMethods;
+use Laminas\Hydrator\ClassMethodsHydrator;
 
 /**
  * Created by PhpStorm.
@@ -13,7 +13,7 @@ use Zend\Hydrator\ClassMethods;
  * Date: 09/08/2017
  * Time: 10:02
  */
-class ContextAwareEntityHydrator extends ClassMethods implements DenormalizedDataExtractorInterface
+class ContextAwareEntityHydrator extends ClassMethodsHydrator implements DenormalizedDataExtractorInterface
 {
     public function __construct($underscoreSeparatedKeys = true)
     {
@@ -22,7 +22,7 @@ class ContextAwareEntityHydrator extends ClassMethods implements DenormalizedDat
         $this->removeFilter('is');
     }
 
-    public function extract($object)
+    public function extract($object): array
     {
         $data = parent::extract($object);
         foreach ($data as $key => $value) {
@@ -52,7 +52,17 @@ class ContextAwareEntityHydrator extends ClassMethods implements DenormalizedDat
         }
         unset($data);
         
-        return parent::hydrate($processedData, $object);
+        // setters are called from this file, not from parent::hydrate(): laminas-hydrator declares strict_types,
+        // which would refuse the scalar conversions (numeric string to int or float...) applied until now
+        foreach ($processedData as $property => $value) {
+            $setter = 'set' . ucfirst($this->hydrateName($property, $processedData));
+
+            if (is_callable([$object, $setter]) && (!$this->getMethodExistsCheck() || method_exists($object, $setter))) {
+                $object->$setter($this->hydrateValue($property, $value, $processedData));
+            }
+        }
+
+        return $object;
     }
     
     public function extractDenormalized($entity)

@@ -11,16 +11,16 @@
     }
   ],
   "require": {
-    "php" : "^7.0",
-    "zendframework/zend-hydrator": "^2.2",
-    "zendframework/zend-filter": "^2.7",
-    "zendframework/zend-servicemanager": "^3.3",
-    "zendframework/zend-eventmanager": "^3.2"
+    "php": "^8.2",
+    "laminas/laminas-hydrator": "^4.17"
   },
   "require-dev": {
-    "league/fractal": "^0.13.0",
-    "squizlabs/php_codesniffer": "3.*",
-    "codeception/codeception": "^2.4"
+    "codeception/codeception": "^5.4",
+    "codeception/module-asserts": "^3.3",
+    "league/fractal": "^0.21",
+    "phpcompatibility/php-compatibility": "^10.0@alpha",
+    "phpstan/phpstan": "^2.4",
+    "squizlabs/php_codesniffer": "^4.0"
   },
   "autoload": {
     "files": [
@@ -29,5 +29,14 @@
     "psr-4": {
       "Fei\\Entities\\": "src/"
     }
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "scripts": {
+    "phpstan": "phpstan analyse --no-progress",
+    "phpcompat": "phpcs -s --standard=phpcompat.xml"
   }
 }

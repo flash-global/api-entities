@@ -1,0 +1,11 @@
+language: php
+
+php:
+  - 8.2
+  - 8.5
+
+import:
+  - source: flash-global/travis-public:common.yml@feat/php-8.6
+    mode: deep_merge_append
+  - source: flash-global/travis-public:php/common.yml@feat/php-8.6
+    mode: deep_merge_append
