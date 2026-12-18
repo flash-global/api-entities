@@ -52,7 +52,17 @@ class ContextAwareEntityHydrator extends ClassMethodsHydrator implements Denorma
         }
         unset($data);
         
-        return parent::hydrate($processedData, $object);
+        // setters are called from this file, not from parent::hydrate(): laminas-hydrator declares strict_types,
+        // which would refuse the scalar conversions (numeric string to int or float...) applied until now
+        foreach ($processedData as $property => $value) {
+            $setter = 'set' . ucfirst($this->hydrateName($property, $processedData));
+
+            if (is_callable([$object, $setter]) && (!$this->getMethodExistsCheck() || method_exists($object, $setter))) {
+                $object->$setter($this->hydrateValue($property, $value, $processedData));
+            }
+        }
+
+        return $object;
     }
     
     public function extractDenormalized($entity)
