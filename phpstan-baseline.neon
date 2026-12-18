@@ -1,12 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Class Fei\\Entities\\Hydrator\\ContextAwareEntityHydrator extends @final class Laminas\\Hydrator\\ClassMethodsHydrator\.$#'
-			identifier: class.extendsFinalByPhpDoc
-			count: 1
-			path: src/Hydrator/ContextAwareEntityHydrator.php
-
-		-
 			message: '#^Method Fei\\Entities\\ObjectivePHP\\Primitives\\AbstractPrimitive\:\:validateInternalValue\(\) should return bool but return statement is missing\.$#'
 			identifier: return.missing
 			count: 1
