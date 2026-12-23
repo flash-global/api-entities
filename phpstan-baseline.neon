@@ -1,0 +1,25 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method Fei\\Entities\\ObjectivePHP\\Primitives\\AbstractPrimitive\:\:validateInternalValue\(\) should return bool but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: src/ObjectivePHP/Primitives/AbstractPrimitive.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: src/ObjectivePHP/Primitives/Collection/Collection.php
+
+		-
+			message: '#^Variable \$parts might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: src/ObjectivePHP/Primitives/String/Camel.php
+
+		-
+			message: '#^Variable \$callback might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: src/ObjectivePHP/Primitives/String/Str.php

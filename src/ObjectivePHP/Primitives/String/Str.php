@@ -15,6 +15,8 @@ class Str extends AbstractPrimitive
     const LEFT  = 1;
     const RIGHT = 2;
     const BOTH  = 4;
+
+    const DEFAULT_TRIM_CHARACTERS = " \n\r\t\v\x00";
     
     const FROM_END = 8;
     
@@ -54,7 +56,7 @@ class Str extends AbstractPrimitive
      *
      * @return Str
      */
-    static public function cast($string)
+    public static function cast($string)
     {
         if ($string instanceof Str) {
             return $string;
@@ -85,8 +87,11 @@ class Str extends AbstractPrimitive
         
         switch ($mode) {
             case self::UPPER_FIRST:
-                $upperValue = mb_strtoupper(mb_substr($this->getInternalValue(), 0,
-                        1)) . mb_substr($this->getInternalValue(), 1);
+                $upperValue = mb_strtoupper(mb_substr(
+                    $this->getInternalValue(),
+                    0,
+                    1
+                )) . mb_substr($this->getInternalValue(), 1);
                 break;
             
             case self::UPPER_WORDS:
@@ -143,7 +148,6 @@ class Str extends AbstractPrimitive
                 
                 throw new Exception($message, Exception::INVALID_REGEXP);
             }
-            
         } else {
             $limit  = $limit ?: PHP_INT_MAX;
             $result = explode($separator, $this->getInternalValue(), $limit);
@@ -198,8 +202,11 @@ class Str extends AbstractPrimitive
         }
         
         
-        $this->setInternalValue(substr($this->getInternalValue(), 0,
-                $position) . (string)$string . substr($this->getInternalValue(), $position));
+        $this->setInternalValue(substr(
+            $this->getInternalValue(),
+            0,
+            $position
+        ) . (string)$string . substr($this->getInternalValue(), $position));
         
         return $this;
     }
@@ -249,8 +256,11 @@ class Str extends AbstractPrimitive
                 throw new Exception('Offset cannot be negative', Exception::INVALID_PARAMETER);
             }
             
-            $output = ($flags & self::CASE_SENSITIVE) ? strpos($this->getInternalValue(), $string,
-                $offset) : stripos($this->getInternalValue(), $string, $offset);
+            $output = ($flags & self::CASE_SENSITIVE) ? strpos(
+                $this->getInternalValue(),
+                $string,
+                $offset
+            ) : stripos($this->getInternalValue(), $string, $offset);
         }
         
         return $output;
@@ -276,7 +286,7 @@ class Str extends AbstractPrimitive
     {
         switch (true) {
             case is_null($charlist) && ($ends == self::BOTH || is_null($ends)):
-                $this->setInternalValue(trim($this->getInternalValue()));
+                $this->setInternalValue(trim($this->getInternalValue(), self::DEFAULT_TRIM_CHARACTERS));
                 break;
             
             case is_null($ends) || $ends == self::BOTH:
@@ -295,17 +305,17 @@ class Str extends AbstractPrimitive
                 }
                 
                 if (is_null($charlist)) {
-                    $this->setInternalValue(call_user_func($callback, $this->getInternalValue()));
+                    $this->setInternalValue(
+                        call_user_func($callback, $this->getInternalValue(), self::DEFAULT_TRIM_CHARACTERS)
+                    );
                 } else {
                     $this->setInternalValue(call_user_func($callback, $this->getInternalValue(), $charlist));
                 }
                 
                 break;
-            
         }
         
         return $this;
-        
     }
     
     /**
@@ -323,7 +333,6 @@ class Str extends AbstractPrimitive
         } else {
             $function = ($flags & self::CASE_SENSITIVE) ? 'str_replace' : 'str_ireplace';
             $result   = $function($pattern, $replacement, $this->getInternalValue());
-            
         }
         $this->setInternalValue($result);
         
@@ -382,8 +391,10 @@ class Str extends AbstractPrimitive
      */
     public function contains($needle, $flags = 0)
     {
-        return ($flags & self::CASE_SENSITIVE) ? (strpos($this->getInternalValue(),
-                $needle) !== false) : (stripos($this->getInternalValue(), $needle) !== false);
+        return ($flags & self::CASE_SENSITIVE) ? (strpos(
+            $this->getInternalValue(),
+            $needle
+        ) !== false) : (stripos($this->getInternalValue(), $needle) !== false);
     }
     
     /**
