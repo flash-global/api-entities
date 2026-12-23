@@ -5,7 +5,7 @@ php:
   - 8.5
 
 import:
-  - source: flash-global/travis-public:common.yml@feat/php-8.6
+  - source: flash-global/travis-public:common.yml@master
     mode: deep_merge_append
-  - source: flash-global/travis-public:php/common.yml@feat/php-8.6
+  - source: flash-global/travis-public:php/common.yml@master
     mode: deep_merge_append
